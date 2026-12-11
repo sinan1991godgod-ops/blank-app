@@ -101,6 +101,10 @@ def home():
 def manifest():
     return FileResponse(APP_DIR / "public" / "manifest.webmanifest", media_type="application/manifest+json")
 
+@app.get("/sw.js")
+def service_worker():
+    return FileResponse(APP_DIR / "public" / "sw.js", media_type="application/javascript", headers={"Service-Worker-Allowed": "/"})
+
 @app.get("/api/health")
 def health():
     return {"ok": True, "app": "SocialRise", "version": "0.1.0"}

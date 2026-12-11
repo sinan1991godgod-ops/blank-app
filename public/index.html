@@ -50,5 +50,5 @@ async function loadAccount(){if(!token)return;try{user=await api('/me');const ro
 function logout(){token='';user=null;localStorage.removeItem('sr_token');document.getElementById('accountPanel').textContent='از حساب خارج شدید.';toast('خروج انجام شد.')}
 document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();if(!token){openAuth('login');toast('برای ثبت درخواست ابتدا وارد شوید.');return}const s=services.find(x=>x.id===document.getElementById('service').value);try{const result=await api('/orders',{method:'POST',body:JSON.stringify({service_id:s.id,platform:document.getElementById('platform').value,target_url:document.getElementById('target').value,brief:document.getElementById('brief').value,quantity:Number(document.getElementById('quantity').value)})});toast('درخواست '+result.id+' ثبت شد.');e.target.reset();document.getElementById('quantity').value=1;loadAccount()}catch(err){toast(err.message)}});
 loadServices().catch(e=>toast(e.message));loadAccount();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/assets/sw.js').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script></body></html>
